@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#e63946">
+  <title>Aurii · Una invitación a jugar 🌻</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Girasol reutilizable -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="centro" cx="50%" cy="45%" r="55%">
+        <stop offset="0%" stop-color="#8a5a2b"/>
+        <stop offset="100%" stop-color="#4a2a12"/>
+      </radialGradient>
+      <symbol id="girasol" viewBox="-50 -50 100 100">
+        <g fill="#ffc93c" stroke="#f4a300" stroke-width="1.5">
+          <ellipse rx="9" ry="22" transform="rotate(0)   translate(0 -24)"/>
+          <ellipse rx="9" ry="22" transform="rotate(30)  translate(0 -24)"/>
+          <ellipse rx="9" ry="22" transform="rotate(60)  translate(0 -24)"/>
+          <ellipse rx="9" ry="22" transform="rotate(90)  translate(0 -24)"/>
+          <ellipse rx="9" ry="22" transform="rotate(120) translate(0 -24)"/>
+          <ellipse rx="9" ry="22" transform="rotate(150) translate(0 -24)"/>
+          <ellipse rx="9" ry="22" transform="rotate(180) translate(0 -24)"/>
+          <ellipse rx="9" ry="22" transform="rotate(210) translate(0 -24)"/>
+          <ellipse rx="9" ry="22" transform="rotate(240) translate(0 -24)"/>
+          <ellipse rx="9" ry="22" transform="rotate(270) translate(0 -24)"/>
+          <ellipse rx="9" ry="22" transform="rotate(300) translate(0 -24)"/>
+          <ellipse rx="9" ry="22" transform="rotate(330) translate(0 -24)"/>
+        </g>
+        <circle r="17" fill="url(#centro)"/>
+        <g fill="#c98a3e" opacity=".55">
+          <circle cx="-6" cy="-5" r="1.6"/><circle cx="0" cy="-8" r="1.6"/><circle cx="6" cy="-5" r="1.6"/>
+          <circle cx="-8" cy="2" r="1.6"/><circle cx="0" cy="0" r="1.6"/><circle cx="8" cy="2" r="1.6"/>
+          <circle cx="-4" cy="8" r="1.6"/><circle cx="4" cy="8" r="1.6"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ PANTALLA DE INICIO ============ -->
+  <div id="start-screen" class="start-screen">
+    <div class="start-inner">
+      <svg class="start-flower"><use href="#girasol"/></svg>
+      <p class="pixel start-title">AURII'S<br>ADVENTURE</p>
+      <button id="start-btn" class="pixel start-btn">▶ PRESS START</button>
+      <p class="start-hint">(sube el volumen y toca el botón 🔊)</p>
+    </div>
+    <div class="scanlines"></div>
+  </div>
+
+  <!-- Contenedores de efectos -->
+  <div id="petals" class="petals" aria-hidden="true"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- Barra de progreso tipo HUD -->
+  <header class="hud">
+    <span class="pixel hud-name">AURII ♥</span>
+    <div class="hud-bar" title="Progreso de la aventura">
+      <div id="hud-fill" class="hud-fill"></div>
+    </div>
+    <span class="pixel hud-xp"><span id="xp">0</span> XP</span>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="inicio" class="hero section">
+      <div class="hero-flowers" aria-hidden="true">
+        <svg class="hf hf1"><use href="#girasol"/></svg>
+        <svg class="hf hf2"><use href="#girasol"/></svg>
+        <svg class="hf hf3"><use href="#girasol"/></svg>
+        <svg class="hf hf4"><use href="#girasol"/></svg>
+      </div>
+
+      <p class="pixel tag">NUEVA PARTIDA</p>
+      <h1>Hola, <span class="red">Aurii</span> <span class="wave">🌻</span></h1>
+      <p class="lead" id="typed"></p>
+
+      <a href="#personaje" class="btn btn-red">Comenzar aventura ✨</a>
+      <div class="scroll-hint">desliza ↓</div>
+    </section>
+
+    <!-- ============ PERSONAJE ============ -->
+    <section id="personaje" class="section reveal">
+      <p class="pixel tag">NIVEL 1</p>
+      <h2>Tu personaje ya está listo</h2>
+      <p class="sub">En los videojuegos todo empieza eligiendo quién eres. Nosotros ya te creamos el tuyo:</p>
+
+      <div class="char-card">
+        <div class="char-avatar">
+          <svg class="char-flower"><use href="#girasol"/></svg>
+          <div class="char-glow"></div>
+        </div>
+        <div class="char-info">
+          <h3>Aurii <span class="lvl pixel">Lv. 1</span></h3>
+          <ul class="char-list">
+            <li><b>Clase:</b> Exploradora novata 🗺️</li>
+            <li><b>Color de aura:</b> <span class="red">Rojo</span> ❤️</li>
+            <li><b>Objeto especial:</b> Girasol de la suerte 🌻</li>
+            <li><b>Habilidad:</b> Ternura crítica (100% de efectividad)</li>
+          </ul>
+          <div class="stats">
+            <div class="stat"><span>Ternura</span><div class="bar"><i data-w="100"></i></div></div>
+            <div class="stat"><span>Brillo</span><div class="bar"><i data-w="95"></i></div></div>
+            <div class="stat"><span>Curiosidad</span><div class="bar"><i data-w="85"></i></div></div>
+            <div class="stat"><span>Experiencia gamer</span><div class="bar"><i data-w="3"></i></div></div>
+          </div>
+          <p class="note">* La experiencia sube jugando. Y para eso estamos aquí 😉</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TUTORIAL ============ -->
+    <section id="tutorial" class="section reveal">
+      <p class="pixel tag">TUTORIAL</p>
+      <h2>¿Qué se hace en un videojuego?</h2>
+      <p class="sub">Spoiler: no hace falta ser experta. Hay juegos para todo tipo de corazones.</p>
+
+      <div class="cards">
+        <article class="card" tabindex="0">
+          <div class="card-ico">🌱</div>
+          <h3>Cultivar y decorar</h3>
+          <p>Tener una granjita, plantar girasoles, decorar tu casita a tu gusto. Cero estrés.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="card-ico">🗺️</div>
+          <h3>Explorar mundos</h3>
+          <p>Caminar por bosques, playas y ciudades mágicas que no existen en ningún otro lugar.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="card-ico">🤝</div>
+          <h3>Jugar en equipo</h3>
+          <p>Resolver cosas juntos, reírnos cuando algo sale mal y celebrar cuando sale bien.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="card-ico">📖</div>
+          <h3>Vivir historias</h3>
+          <p>Como una peli o un libro, pero aquí <b>tú</b> decides lo que pasa.</p>
+        </article>
+      </div>
+
+      <div class="controls">
+        <h3>Todo se juega con tu dedo 📱 <span class="pixel small">(de verdad, es así de fácil)</span></h3>
+        <div class="keys">
+          <div class="key-row"><kbd class="round red-k">👆</kbd><span><b>Tocar:</b> elegir, saltar, aceptar</span></div>
+          <div class="key-row"><kbd class="round">👉</kbd><span><b>Deslizar:</b> moverte o mirar alrededor</span></div>
+          <div class="key-row"><kbd class="round">🕹️</kbd><span><b>Joystick:</b> aparece bajo tu pulgar para caminar</span></div>
+          <div class="key-row"><kbd class="round">⏸</kbd><span><b>Pausa:</b> cuando quieras, sin prisa</span></div>
+        </div>
+        <p class="controls-tip">Tip: pon el celular en horizontal y en modo «No molestar» para que nada te interrumpa 🌻</p>
+      </div>
+    </section>
+
+    <!-- ============ MINIJUEGO ============ -->
+    <section id="minijuego" class="section reveal">
+      <p class="pixel tag">PRUEBA PRACTICA</p>
+      <h2>Tu primer minijuego 🎮</h2>
+      <p class="sub">Atrapa los girasoles 🌻 y los corazones ❤️ con tu maceta. Arrástrala con el dedo de un lado a otro. ¡Aquí no se puede perder!</p>
+
+      <div class="game-wrap">
+        <div class="game-hud pixel">
+          <span>🌻 <b id="score">0</b></span>
+          <span>⏱ <b id="time">30</b></span>
+          <span>🏆 <b id="best">0</b></span>
+        </div>
+        <canvas id="game" width="640" height="400"></canvas>
+        <div id="game-overlay" class="game-overlay">
+          <p class="pixel ov-title" id="ov-title">¿LISTA?</p>
+          <p class="ov-text" id="ov-text">Tienes 30 segundos. Respira, sonríe y a jugar.</p>
+          <button id="play-btn" class="btn btn-red">Jugar ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MUNDOS ============ -->
+    <section id="mundos" class="section reveal">
+      <p class="pixel tag">MAPA DE MUNDOS</p>
+      <h2>Mundos perfectos para empezar</h2>
+      <p class="sub">Todos están en tu celular (Play Store o App Store) y son ideales para quien juega por primera vez. Toca uno para ver por qué.</p>
+
+      <div class="worlds">
+        <button class="world" data-tip="Vuelas por reinos de nubes y atardeceres preciosos. Puedes tomar de la mano a otra persona y guiarla: perfecto para explorarlo juntos. Sin peleas ni presión.">
+          <span class="w-emoji">☁️</span><span class="w-name">Sky: Niños de la Luz</span>
+          <span class="w-diff">Dificultad: <b>★☆☆</b></span><span class="w-tag">Gratis · Juntos</span>
+        </button>
+        <button class="world" data-tip="Tienes una granja, cultivas flores (¡hay girasoles!), haces amigos en el pueblo. Se juega a tu ritmo, unos minutitos cada día.">
+          <span class="w-emoji">🌾</span><span class="w-name">Stardew Valley</span>
+          <span class="w-diff">Dificultad: <b>★☆☆</b></span><span class="w-tag">De pago · Acogedor</span>
+        </button>
+        <button class="world" data-tip="Carreras de obstáculos con muñequitos que se caen de forma ridícula. Partidas de 2 minutos y risas aseguradas, aunque pierdas.">
+          <span class="w-emoji">🏃‍♀️</span><span class="w-name">Stumble Guys</span>
+          <span class="w-diff">Dificultad: <b>★☆☆</b></span><span class="w-tag">Gratis · Risas</span>
+        </button>
+        <button class="world" data-tip="Un mundo de cubitos donde puedes construir lo que imagines: una casita roja rodeada de girasoles, por ejemplo. Podemos construir en el mismo mundo.">
+          <span class="w-emoji">🧱</span><span class="w-name">Minecraft</span>
+          <span class="w-diff">Dificultad: <b>★☆☆</b></span><span class="w-tag">De pago · Juntos</span>
+        </button>
+        <button class="world" data-tip="Guías a una princesita por castillos imposibles, como de ilusión óptica. Solo tocas el camino. Precioso, tranquilo y corto.">
+          <span class="w-emoji">🏰</span><span class="w-name">Monument Valley</span>
+          <span class="w-diff">Dificultad: <b>★☆☆</b></span><span class="w-tag">De pago · Relajante</span>
+        </button>
+        <button class="world" data-tip="Juegas con amigos en una nave y hay que descubrir quién es el impostor. Más de conversar y sospechar que de habilidad. Muy divertido en grupo.">
+          <span class="w-emoji">🚀</span><span class="w-name">Among Us</span>
+          <span class="w-diff">Dificultad: <b>★☆☆</b></span><span class="w-tag">Gratis · Con amigos</span>
+        </button>
+      </div>
+      <div id="world-tip" class="world-tip">👆 Toca un mundo</div>
+    </section>
+
+    <!-- ============ INVITACIÓN ============ -->
+    <section id="invitacion" class="section reveal invite">
+      <div class="invite-card">
+        <svg class="invite-flower left"><use href="#girasol"/></svg>
+        <svg class="invite-flower right"><use href="#girasol"/></svg>
+
+        <p class="pixel tag">MISION ESPECIAL</p>
+        <h2>Aurii, ¿aceptas jugar conmigo?</h2>
+        <p class="sub">Prometo paciencia infinita, explicarte todo, dejarte ganar a veces (y otras no 😏) y que lo pasemos lindo.</p>
+
+        <div class="invite-btns" id="invite-btns">
+          <button id="yes-btn" class="btn btn-red btn-big">¡Sí, acepto! ❤️</button>
+          <button id="no-btn" class="btn btn-ghost">No…</button>
+        </div>
+
+        <div id="win" class="win" hidden>
+          <p class="pixel win-title">¡MISION ACEPTADA!</p>
+          <p>Bienvenida a este mundo, <b class="red">jugadora Aurii</b> 🌻<br>Tu primera partida empieza muy pronto.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Hecho con ❤️ y muchos 🌻 para Aurii</p>
+    <p class="pixel small">CONTINUE? ▸ YES</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
