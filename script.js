@@ -140,15 +140,38 @@
   /* ---------------- Mapa de mundos ---------------- */
   const tip = $("#world-tip");
   const visited = new Set();
+
+  function closeTip() {
+    tip.hidden = true;
+    $$(".world").forEach((x) => x.classList.remove("active"));
+  }
+  tip.addEventListener("click", closeTip);
+
   $$(".world").forEach((w) => {
     w.addEventListener("click", () => {
+      // Tocar de nuevo la misma tarjeta cierra la explicación
+      if (w.classList.contains("active")) return closeTip();
+
       $$(".world").forEach((x) => x.classList.remove("active"));
       w.classList.add("active");
-      tip.innerHTML = `<span><b>${$(".w-name", w).textContent}:</b> ${w.dataset.tip}</span>`;
-      // La explicación aparece justo debajo del grupo tocado, para verla sin bajar
+      tip.innerHTML = `<b>${$(".w-name", w).textContent}:</b> ${w.dataset.tip}<span class="tip-close">✕</span>`;
+
+      // La explicación se abre justo debajo de la FILA de la tarjeta tocada
       const group = w.closest(".worlds");
-      if (group.nextElementSibling !== tip) group.after(tip);
+      const cards = $$(".world", group);
+      const cols = getComputedStyle(group).gridTemplateColumns.split(" ").length;
+      const i = cards.indexOf(w);
+      const lastInRow = cards[Math.min(Math.floor(i / cols) * cols + cols - 1, cards.length - 1)];
+      lastInRow.after(tip);
+      tip.hidden = false;
+      tip.classList.toggle("dark", w.classList.contains("extra"));
+      // flechita apuntando a la tarjeta
+      tip.style.setProperty("--arrow-x", w.offsetLeft + w.offsetWidth / 2 - tip.offsetLeft + "px");
+      tip.classList.remove("pop");
+      void tip.offsetWidth;
+      tip.classList.add("pop");
       tip.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
       beep(700 + Math.random() * 300, 0.07, "triangle");
       visited.add(w);
       if (visited.size === $$(".world").length) achievement("worlds", "🧭", "Exploraste todos los mundos", 60);

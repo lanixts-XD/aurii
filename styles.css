@@ -460,3 +460,24 @@ button, .btn, .world, .card { touch-action: manipulation; }
 .world.extra .w-diff { opacity: .9; }
 .world.extra .w-tag { background: var(--rojo); color: #fff; }
 .world.extra.active { border-color: var(--girasol); }
+
+/* Explicación del juego: se abre debajo de la fila tocada */
+.worlds .world-tip {
+  grid-column: 1 / -1;
+  margin-top: .2rem; min-height: 0;
+  position: relative; display: block;
+  text-align: left; line-height: 1.5;
+  padding: 1rem 2.4rem 1rem 1.1rem;
+  max-width: none; cursor: pointer;
+  border-style: solid; border-color: var(--girasol-osc);
+  box-shadow: var(--sombra);
+}
+.worlds .world-tip::before {
+  content: ""; position: absolute; top: -11px; left: calc(var(--arrow-x, 50%) - 10px);
+  border: 10px solid transparent; border-top: 0; border-bottom: 11px solid var(--girasol-osc);
+}
+.worlds .world-tip.dark { background: #2b1208; color: #fff; border-color: #ff5a4e; }
+.worlds .world-tip.dark::before { border-bottom-color: #ff5a4e; }
+.tip-close { position: absolute; top: .6rem; right: .8rem; opacity: .5; font-size: .9rem; }
+.world-tip.pop { animation: tipIn .3s ease; }
+@keyframes tipIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
