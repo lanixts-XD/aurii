@@ -443,3 +443,14 @@ button, .btn, .world, .card { touch-action: manipulation; }
   .invite-flower.left { left: -14px; }
   .invite-flower.right { right: -14px; }
 }
+
+/* Nivel 2: los juegos de acción */
+.worlds-sub { margin: 2.6rem 0 .4rem; font-size: 1.5rem; display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; justify-content: center; }
+.worlds-sub .pixel { font-size: .6rem; background: var(--cafe); color: var(--girasol); padding: .5rem .7rem; border-radius: 8px; }
+.sub-small { margin-bottom: 1.4rem; }
+.world.pro { background: linear-gradient(170deg, #fff, #ffe9ec); border-bottom: 5px solid var(--rojo); }
+.world.pro .w-tag { background: var(--cafe); color: #fff; }
+@media (max-width: 700px) {
+  .worlds-sub { font-size: 1.25rem; }
+  .worlds .world.pro:last-child { grid-column: 1 / -1; }
+}
