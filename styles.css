@@ -452,5 +452,4 @@ button, .btn, .world, .card { touch-action: manipulation; }
 .world.pro .w-tag { background: var(--cafe); color: #fff; }
 @media (max-width: 700px) {
   .worlds-sub { font-size: 1.25rem; }
-  .worlds .world.pro:last-child { grid-column: 1 / -1; }
 }
