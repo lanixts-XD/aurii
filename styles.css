@@ -453,3 +453,10 @@ button, .btn, .world, .card { touch-action: manipulation; }
 @media (max-width: 700px) {
   .worlds-sub { font-size: 1.25rem; }
 }
+
+/* Nivel 3: extra difícil */
+.worlds-sub .extra-pill { background: #1c0a06; color: #ff5a4e; box-shadow: 0 0 12px rgba(230, 57, 70, .6); }
+.world.extra { background: linear-gradient(165deg, #2b1208, #4a0f18); color: #fff; border-bottom: 5px solid #ff5a4e; }
+.world.extra .w-diff { opacity: .9; }
+.world.extra .w-tag { background: var(--rojo); color: #fff; }
+.world.extra.active { border-color: var(--girasol); }

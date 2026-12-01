@@ -145,6 +145,10 @@
       $$(".world").forEach((x) => x.classList.remove("active"));
       w.classList.add("active");
       tip.innerHTML = `<span><b>${$(".w-name", w).textContent}:</b> ${w.dataset.tip}</span>`;
+      // La explicación aparece justo debajo del grupo tocado, para verla sin bajar
+      const group = w.closest(".worlds");
+      if (group.nextElementSibling !== tip) group.after(tip);
+      tip.scrollIntoView({ behavior: "smooth", block: "nearest" });
       beep(700 + Math.random() * 300, 0.07, "triangle");
       visited.add(w);
       if (visited.size === $$(".world").length) achievement("worlds", "🧭", "Exploraste todos los mundos", 60);
